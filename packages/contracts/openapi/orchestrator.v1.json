@@ -759,6 +759,205 @@
         "title": "C2AnnotationSubmissionQueue",
         "type": "object"
       },
+      "C2AutomaticAnnotation": {
+        "additionalProperties": false,
+        "description": "Ephemeral automatic suggestions; never saved human labels or release approval.",
+        "properties": {
+          "code_mixing": {
+            "const": "NOT_INFERRED",
+            "title": "Code Mixing",
+            "type": "string"
+          },
+          "development_only": {
+            "const": true,
+            "default": true,
+            "title": "Development Only",
+            "type": "boolean"
+          },
+          "emotion": {
+            "items": {
+              "enum": [
+                "neutral",
+                "sadness",
+                "worry-or-fear",
+                "anger",
+                "joy"
+              ],
+              "type": "string"
+            },
+            "title": "Emotion",
+            "type": "array"
+          },
+          "field_statuses": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "enum": [
+                    "SUGGESTED",
+                    "ABSTAINED",
+                    "SKIPPED_BLOCKED",
+                    "UNAVAILABLE",
+                    "FAILED"
+                  ],
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "emotion",
+                    "wellbeing"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Statuses"
+          },
+          "human_reviewed": {
+            "const": false,
+            "title": "Human Reviewed",
+            "type": "boolean"
+          },
+          "input_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Input Sha256",
+            "type": "string"
+          },
+          "language": {
+            "title": "Language",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "c2-auto-nli-v1",
+              "c2-auto-nli-v1.1-status"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "model_id": {
+            "const": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+            "title": "Model Id",
+            "type": "string"
+          },
+          "model_revision": {
+            "const": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+            "title": "Model Revision",
+            "type": "string"
+          },
+          "nli_probabilities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "additionalProperties": {
+                    "additionalProperties": {
+                      "maximum": 1.0,
+                      "minimum": 0.0,
+                      "type": "number"
+                    },
+                    "propertyNames": {
+                      "enum": [
+                        "entailment",
+                        "neutral",
+                        "contradiction"
+                      ]
+                    },
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nli Probabilities"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "1.0.0",
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "scores": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "title": "Scores",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "COMPLETED",
+              "PARTIAL",
+              "ABSTAINED",
+              "SKIPPED_BLOCKED",
+              "UNAVAILABLE",
+              "FAILED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "synthetic": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "vocabulary_version": {
+            "const": "c2-provisional-vocabulary-v1",
+            "title": "Vocabulary Version",
+            "type": "string"
+          },
+          "wellbeing": {
+            "items": {
+              "enum": [
+                "academic-pressure",
+                "sleep-or-energy",
+                "concentration-or-motivation",
+                "social-connection",
+                "coping-or-support",
+                "no-clear-indicator"
+              ],
+              "type": "string"
+            },
+            "title": "Wellbeing",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "reasons",
+          "emotion",
+          "wellbeing",
+          "scores",
+          "input_sha256",
+          "method",
+          "vocabulary_version",
+          "model_id",
+          "model_revision",
+          "language",
+          "code_mixing",
+          "human_reviewed"
+        ],
+        "title": "C2AutomaticAnnotation",
+        "type": "object"
+      },
       "C2CustomDemoRequest": {
         "additionalProperties": false,
         "description": "Ephemeral input; optional legacy hint never configures detection.",
@@ -1267,6 +1466,16 @@
           "anonymized_text": {
             "title": "Anonymized Text",
             "type": "string"
+          },
+          "automatic_annotation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/C2AutomaticAnnotation"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "development_only": {
             "const": true,

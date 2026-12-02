@@ -290,7 +290,7 @@ def test_existing_mock_contracts_unchanged():
 
     for path, value in artifacts().items():
         if "/json-schema/" in path and not path.rsplit("/", 1)[-1].startswith(
-            ("C2Demo", "C2CustomDemo", "C2Annotation")
+            ("C2Demo", "C2CustomDemo", "C2Annotation", "C2AutomaticAnnotation")
         ):
             previous = subprocess.check_output(["git", "show", "HEAD:" + path])
             assert json.loads(previous) == value, path
@@ -300,6 +300,17 @@ def test_existing_mock_contracts_unchanged():
                 assert value["paths"][route] == definition, (path, route)
             for name, definition in previous["components"]["schemas"].items():
                 current = deepcopy(value["components"]["schemas"][name])
+                if (
+                    name == "C2DemoRecord"
+                    and "automatic_annotation" not in definition["properties"]
+                ):
+                    assert "automatic_annotation" not in current.get("required", [])
+                    assert current["properties"].pop("automatic_annotation") == {
+                        "anyOf": [
+                            {"$ref": "#/components/schemas/C2AutomaticAnnotation"},
+                            {"type": "null"},
+                        ]
+                    }
                 # Additive C2 residual assessment; every old required field and
                 # unrelated schema must still match the committed snapshot.
                 if (

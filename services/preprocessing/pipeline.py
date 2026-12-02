@@ -52,6 +52,7 @@ class PipelineOutput:
     normalization_method: str
     tokenization_method: str
     token_offset_unit: str
+    automatic_annotation: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -70,6 +71,7 @@ def run_preprocessing_pipeline(
     strategy: str = "regex",
     quality_policy: QualityPolicy = DEFAULT_QUALITY_POLICY,
     experimental_demo: bool = False,
+    automatic_annotation: bool = False,
 ) -> PipelineResult:
     """Run automated prerequisites; release_ready never authorizes human release."""
     if strategy not in {"regex", "presidio", "hybrid", "gliner"}:
@@ -128,6 +130,28 @@ def run_preprocessing_pipeline(
         language = identify_language(masked_text)
         normalized = normalize_text(masked_text)
         tokens, offsets = tokenize_text(normalized)
+        privacy_review = anonymized.requires_privacy_review or bool(assess_output(masked_text))
+        annotation = None
+        if automatic_annotation:
+            from preprocessing.automatic_annotation import annotate
+
+            privacy = assess_release(
+                ("record_id", "anonymized_text"),
+                [
+                    {
+                        "record_id": quality.record_id,
+                        "anonymized_text": masked_text,
+                        "requires_privacy_review": privacy_review,
+                    }
+                ],
+            )
+            annotation = annotate(
+                normalized,
+                language,
+                eligible=quality.status == QualityStatus.PASS
+                and not privacy_review
+                and privacy.passed,
+            )
         outputs_list.append(
             PipelineOutput(
                 record_id=quality.record_id,
@@ -135,8 +159,7 @@ def run_preprocessing_pipeline(
                 transformations=anonymized.transformations,
                 quality_status=quality.status,
                 quality_issues=quality.issues,
-                requires_privacy_review=anonymized.requires_privacy_review
-                or bool(assess_output(masked_text)),
+                requires_privacy_review=privacy_review,
                 language_identification=language,
                 normalized_text=normalized,
                 tokens=tokens,
@@ -144,6 +167,7 @@ def run_preprocessing_pipeline(
                 normalization_method=NORMALIZATION_METHOD,
                 tokenization_method=TOKENIZATION_METHOD,
                 token_offset_unit=OFFSET_UNIT,
+                automatic_annotation=annotation,
             )
         )
     outputs = tuple(outputs_list)

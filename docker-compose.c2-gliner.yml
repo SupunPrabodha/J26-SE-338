@@ -8,7 +8,9 @@ services:
     environment:
       C2_GLINER_DEMO_ENABLED: "true"
       C2_GLINER_MODEL_PATH: /models/gliner
+      C2_ANNOTATION_MODEL_PATH: /models/annotation
     volumes:
       - ./.local/c2-gliner-linux-env:/opt/c2-gliner:ro
       - ./.local/c2-gliner-docker:/models/gliner:ro
       - ./.local/c2-gliner-backbone:/models/backbone:ro
+      - ./.local/c2-annotation-model:/models/annotation:ro

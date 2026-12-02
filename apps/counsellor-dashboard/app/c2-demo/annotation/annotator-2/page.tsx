@@ -1,2 +1,3 @@
-// Entry alias only: authenticated session determines identity and permissions.
-export { default } from "../page";
+import { redirect } from "next/navigation";
+
+export default function RetiredEntry() { redirect("/c2-demo/annotation"); }

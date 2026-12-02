@@ -1,5 +1,7 @@
 "use client";
 
+import { AutomaticAnnotation } from "./AutomaticAnnotation";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, ApiError } from "@j26/common/api";
 import { DemoHeader, ErrorMessage } from "@j26/common/ui";
@@ -143,7 +145,7 @@ export default function C2Demo() {
     <DemoHeader title="C2 Dataset Pipeline Demo" subtitle="Explore actual anonymization and data-quality gates with fictional samples." component="Component 2" badge="Live pipeline" />
     <PipelineStepper result={result} busy={busy} showReleaseStatus={false} />
     <nav className="actions" aria-label="Demo navigation"><a href="/">Back to dashboard</a>
-      <a href="/c2-demo/annotation">Synthetic dataset annotation</a>
+      <a href="/c2-demo/annotation">Expert review (optional)</a>
       {catalogue && !denied && <button className="quiet" onClick={logout}>Sign out</button>}</nav>
     <aside className="hint c2-synthetic">Development demo · Synthetic data only</aside>
     {denied && <section className="card c2-sign-in" aria-labelledby="c2-sign-in-title">
@@ -197,6 +199,7 @@ export default function C2Demo() {
         </section>
       </div>)}
     </section>
+    <AutomaticAnnotation result={result} />
     <section className="card c2-full-width" aria-label="Record quality and privacy"><h2>Record quality and privacy</h2>
       {result && <>
         <p className="c2-gate-statuses"><strong className={`c2-status ${statusTone(result.quality_summary.data_quality_gate)}`}>Quality policy gate: {result.quality_summary.data_quality_gate ?? "Unavailable"}.</strong> <strong className={`c2-status ${statusTone(result.privacy_summary.status)}`}>Privacy gate: {result.privacy_summary.status ?? "Unavailable"}.</strong></p>

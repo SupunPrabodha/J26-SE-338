@@ -385,6 +385,53 @@ class C2DemoLanguageIdentification(Contract):
     uncertain: bool
 
 
+class C2AutomaticAnnotation(Contract):
+    """Ephemeral automatic suggestions; never saved human labels or release approval."""
+
+    status: Literal["COMPLETED", "PARTIAL", "ABSTAINED", "SKIPPED_BLOCKED", "UNAVAILABLE", "FAILED"]
+    field_statuses: (
+        dict[
+            Literal["emotion", "wellbeing"],
+            Literal["SUGGESTED", "ABSTAINED", "SKIPPED_BLOCKED", "UNAVAILABLE", "FAILED"],
+        ]
+        | None
+    ) = None
+    nli_probabilities: (
+        dict[
+            str,
+            dict[
+                str,
+                dict[
+                    Literal["entailment", "neutral", "contradiction"],
+                    Annotated[float, Field(ge=0, le=1)],
+                ],
+            ],
+        ]
+        | None
+    ) = None
+    reasons: list[str]
+    emotion: list[Literal["neutral", "sadness", "worry-or-fear", "anger", "joy"]]
+    wellbeing: list[
+        Literal[
+            "academic-pressure",
+            "sleep-or-energy",
+            "concentration-or-motivation",
+            "social-connection",
+            "coping-or-support",
+            "no-clear-indicator",
+        ]
+    ]
+    scores: dict[str, dict[str, Annotated[float, Field(ge=0, le=1)]]]
+    input_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    method: Literal["c2-auto-nli-v1", "c2-auto-nli-v1.1-status"]
+    vocabulary_version: Literal["c2-provisional-vocabulary-v1"]
+    model_id: Literal["MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli"]
+    model_revision: Literal["0a71e92a985b6e1ad1828cf67ce9c459639c1dca"]
+    language: str
+    code_mixing: Literal["NOT_INFERRED"]
+    human_reviewed: Literal[False]
+
+
 class C2DemoRecord(Contract):
     record_id: str
     original_text: str
@@ -405,6 +452,7 @@ class C2DemoRecord(Contract):
     normalization_method: Literal["c2-nfc-whitespace-v1"] | None = None
     tokenization_method: Literal["c2-grapheme-words-v1"] | None = None
     token_offset_unit: Literal["unicode_code_points"] | None = None
+    automatic_annotation: C2AutomaticAnnotation | None = None
 
 
 class C2DemoQualityPolicy(Contract):

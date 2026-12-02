@@ -107,6 +107,7 @@ def execute(body: C2DemoRequest):
             strategy=body.strategy,
             quality_policy=DEFAULT_QUALITY_POLICY,
             experimental_demo=body.strategy == "gliner",
+            automatic_annotation=True,
         )
     return C2DemoResponse(
         scenario=metadata(row),
@@ -133,6 +134,7 @@ def execute_custom(body: C2CustomDemoRequest):
             strategy=body.strategy,
             quality_policy=DEFAULT_QUALITY_POLICY,
             experimental_demo=body.strategy == "gliner",
+            automatic_annotation=True,
         )
     return C2CustomDemoResponse(
         language_hint=body.language_hint,

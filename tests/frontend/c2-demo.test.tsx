@@ -10,6 +10,23 @@ import validationFixture from "../fixtures/synthetic/c2-output-validation.json";
 
 afterEach(() => vi.unstubAllGlobals());
 
+test.each([
+  ["COMPLETED", "Completed"], ["completed", "Completed"],
+  ["ABSTAINED", "Abstained"], ["PARTIAL", "Partial"],
+  ["FAILED", "Failed"], ["PENDING", "Pending"],
+])("Annotate step displays %s without changing its meaning", (status, label) => {
+  const result = structuredClone(fixtures.results.english);
+  Object.assign(result.records[0], { automatic_annotation: { status } });
+  render(<PipelineStepper result={result} busy={false} />);
+  const step = document.querySelectorAll(".c2-stepper li")[5];
+  expect(within(step as HTMLElement).getByText("Annotate")).toBeVisible();
+  const displayed = step.querySelector(":scope > span:last-child")!;
+  expect(displayed).toHaveTextContent(new RegExp(`^${label}$`));
+  expect(displayed).not.toHaveAttribute("style");
+  expect(displayed).not.toHaveAttribute("class");
+  expect(result.records[0]).toHaveProperty("automatic_annotation.status", status);
+});
+
 test("annotation stepper consumers keep their existing release view", () => {
   render(<PipelineStepper result={fixtures.results.english} busy={false} annotationStatus="DRAFT" />);
   expect(screen.getByRole("region", { name: "Versioned Release status" })).toBeVisible();
@@ -26,7 +43,7 @@ test("release styles and reasons preserve additional backend blockers", async ()
   expect(screen.getByText("Quality: REVIEW")).toHaveClass("c2-status-review");
   expect(screen.queryByText("Automated gate: Blocked")).not.toBeInTheDocument();
   expect(screen.queryByRole("region", { name: "Versioned Release status" })).not.toBeInTheDocument();
-  const stage = [...document.querySelectorAll(".c2-stepper li")].find(node => node.textContent?.includes("Versioned Release"))!;
+  const stage = [...document.querySelectorAll(".c2-stepper li")].find(node => node.textContent?.includes("Dataset preparation"))!;
   expect(stage).toHaveTextContent("Pending");
   expect(stage).not.toHaveClass("c2-step-complete");
   expect(screen.queryByText("Human approval required")).not.toBeInTheDocument();
