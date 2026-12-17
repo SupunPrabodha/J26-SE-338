@@ -1732,7 +1732,6 @@
         "additionalProperties": false,
         "properties": {
           "calibrated": {
-            "const": false,
             "default": false,
             "title": "Calibrated",
             "type": "boolean"
@@ -1766,7 +1765,6 @@
             "type": "string"
           },
           "dataset_version": {
-            "const": "synthetic-fixtures-1",
             "default": "synthetic-fixtures-1",
             "title": "Dataset Version",
             "type": "string"
@@ -1778,10 +1776,31 @@
             "type": "boolean"
           },
           "emotional_tone": {
-            "const": "synthetic-neutral",
             "default": "synthetic-neutral",
+            "enum": [
+              "synthetic-neutral",
+              "Happy",
+              "Calm",
+              "Sad",
+              "Anxious",
+              "Angry",
+              "Neutral"
+            ],
             "title": "Emotional Tone",
             "type": "string"
+          },
+          "emotional_tone_confidence": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emotional Tone Confidence"
           },
           "idempotency_key": {
             "format": "uuid",
@@ -1789,7 +1808,6 @@
             "type": "string"
           },
           "model_version": {
-            "const": "mock-1",
             "default": "mock-1",
             "title": "Model Version",
             "type": "string"
@@ -1801,8 +1819,14 @@
             "type": "string"
           },
           "review_priority": {
-            "const": "HUMAN_REVIEW_REQUIRED",
             "default": "HUMAN_REVIEW_REQUIRED",
+            "enum": [
+              "HUMAN_REVIEW_REQUIRED",
+              "Low",
+              "Medium-low",
+              "Medium-high",
+              "High"
+            ],
             "title": "Review Priority",
             "type": "string"
           },
@@ -1826,7 +1850,6 @@
           },
           "stress_language_signals": {
             "items": {
-              "const": "synthetic-busy-timetable",
               "type": "string"
             },
             "title": "Stress Language Signals",
@@ -1838,9 +1861,28 @@
             "title": "Synthetic",
             "type": "boolean"
           },
+          "wellbeing_confidence": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wellbeing Confidence"
+          },
           "wellbeing_indicator": {
-            "const": "synthetic-academic-pressure",
             "default": "synthetic-academic-pressure",
+            "enum": [
+              "synthetic-academic-pressure",
+              "No concern",
+              "Mild strain",
+              "Significant strain",
+              "Needs attention"
+            ],
             "title": "Wellbeing Indicator",
             "type": "string"
           }
@@ -3013,7 +3055,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -3237,7 +3279,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -3493,7 +3535,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -3641,7 +3683,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -3767,7 +3809,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -3969,7 +4011,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4117,7 +4159,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4253,7 +4295,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4364,7 +4406,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4482,7 +4524,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4605,7 +4647,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4723,7 +4765,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4856,7 +4898,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -4991,7 +5033,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -5136,7 +5178,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -5259,7 +5301,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -5395,7 +5437,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -5530,7 +5572,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -5665,7 +5707,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -5810,7 +5852,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -5959,7 +6001,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -6094,7 +6136,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -6217,7 +6259,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -6378,7 +6420,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -6505,7 +6547,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -6640,7 +6682,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -6785,7 +6827,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -6928,7 +6970,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -7071,7 +7113,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -7204,7 +7246,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -7327,7 +7369,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -7445,7 +7487,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
@@ -7563,7 +7605,7 @@
                 }
               }
             },
-            "description": "Unprocessable Entity"
+            "description": "Unprocessable Content"
           },
           "429": {
             "content": {
