@@ -172,14 +172,36 @@ class InferenceRequest(ServiceContext):
 class InferenceResponse(ServiceContext):
     service_name: Literal["nlp"] = "nlp"
     service_version: Literal["0.1.0"] = "0.1.0"
-    model_version: Literal["mock-1"] = "mock-1"
-    dataset_version: Literal["synthetic-fixtures-1"] = "synthetic-fixtures-1"
-    wellbeing_indicator: Literal["synthetic-academic-pressure"] = "synthetic-academic-pressure"
-    emotional_tone: Literal["synthetic-neutral"] = "synthetic-neutral"
-    stress_language_signals: list[Literal["synthetic-busy-timetable"]]
+    model_version: str = "mock-1"
+    dataset_version: str = "synthetic-fixtures-1"
+    wellbeing_indicator: Literal[
+        "synthetic-academic-pressure",
+        "No concern",
+        "Mild strain",
+        "Significant strain",
+        "Needs attention",
+    ] = "synthetic-academic-pressure"
+    emotional_tone: Literal[
+        "synthetic-neutral",
+        "Happy",
+        "Calm",
+        "Sad",
+        "Anxious",
+        "Angry",
+        "Neutral",
+    ] = "synthetic-neutral"
+    stress_language_signals: list[str]
     confidence: Annotated[float, Field(ge=0, le=1)]
-    calibrated: Literal[False] = False
-    review_priority: Literal["HUMAN_REVIEW_REQUIRED"] = "HUMAN_REVIEW_REQUIRED"
+    wellbeing_confidence: Annotated[float, Field(ge=0, le=1)] | None = None
+    emotional_tone_confidence: Annotated[float, Field(ge=0, le=1)] | None = None
+    calibrated: bool = False
+    review_priority: Literal[
+        "HUMAN_REVIEW_REQUIRED",
+        "Low",
+        "Medium-low",
+        "Medium-high",
+        "High",
+    ] = "HUMAN_REVIEW_REQUIRED"
 
 
 class ExplanationRequest(ServiceContext):

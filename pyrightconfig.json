@@ -1,0 +1,10 @@
+{
+  "venvPath": ".",
+  "venv": ".venv-c3",
+  "extraPaths": [
+    "research/c3-model-experiments/src",
+    "packages/contracts/src",
+    "packages/python-common/src",
+    "services"
+  ]
+}

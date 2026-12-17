@@ -1029,25 +1029,28 @@ export type ConsentVersion2 = "dev-notice-1";
 export type CorrelationId4 = string;
 export type DevelopmentOnly27 = true;
 export type IdempotencyKey = string;
-export type Calibrated = false;
+export type Calibrated = boolean;
 export type CaseId7 = string;
 export type Confidence = number;
 export type ConsentStatus2 = "ACTIVE";
 export type ConsentVersion3 = "dev-notice-1";
 export type CorrelationId5 = string;
-export type DatasetVersion = "synthetic-fixtures-1";
+export type DatasetVersion = string;
 export type DevelopmentOnly28 = true;
-export type EmotionalTone = "synthetic-neutral";
+export type EmotionalTone = "synthetic-neutral" | "Happy" | "Calm" | "Sad" | "Anxious" | "Angry" | "Neutral";
+export type EmotionalToneConfidence = number | null;
 export type IdempotencyKey1 = string;
-export type ModelVersion1 = "mock-1";
+export type ModelVersion1 = string;
 export type Purpose2 = "synthetic-wellbeing-screening";
-export type ReviewPriority = "HUMAN_REVIEW_REQUIRED";
+export type ReviewPriority = "HUMAN_REVIEW_REQUIRED" | "Low" | "Medium-low" | "Medium-high" | "High";
 export type SchemaVersion27 = "1.0.0";
 export type ServiceName1 = "nlp";
 export type ServiceVersion2 = "0.1.0";
-export type StressLanguageSignals = "synthetic-busy-timetable"[];
+export type StressLanguageSignals = string[];
 export type Synthetic27 = true;
-export type WellbeingIndicator = "synthetic-academic-pressure";
+export type WellbeingConfidence = number | null;
+export type WellbeingIndicator =
+  "synthetic-academic-pressure" | "No concern" | "Mild strain" | "Significant strain" | "Needs attention";
 export type AnonymizedText = string;
 export type CaseId8 = string;
 export type ConsentStatus3 = "ACTIVE";
@@ -2009,6 +2012,7 @@ export interface InferenceResponse {
   dataset_version?: DatasetVersion;
   development_only?: DevelopmentOnly28;
   emotional_tone?: EmotionalTone;
+  emotional_tone_confidence?: EmotionalToneConfidence;
   idempotency_key: IdempotencyKey1;
   model_version?: ModelVersion1;
   purpose?: Purpose2;
@@ -2018,6 +2022,7 @@ export interface InferenceResponse {
   service_version?: ServiceVersion2;
   stress_language_signals: StressLanguageSignals;
   synthetic?: Synthetic27;
+  wellbeing_confidence?: WellbeingConfidence;
   wellbeing_indicator?: WellbeingIndicator;
 }
 export interface PreprocessResponse {
